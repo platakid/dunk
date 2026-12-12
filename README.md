@@ -13,7 +13,7 @@ Aucune configuration de signature n’est nécessaire dans Codemagic. L’identi
 
 ## Jouer
 
-Fais glisser ton doigt vers le bas et du côté opposé au panier. Les points indiquent la trajectoire. Relâche pour tirer. Tu peux commencer ton geste n’importe où sur le terrain.
+Pose le doigt où tu veux sur le terrain et tire dans le sens opposé au tir. Tu peux viser sur 360°. Ramène ton doigt à son point de départ pour annuler. Les points indiquent la trajectoire. Relâche pour tirer. Tu peux commencer ton geste n’importe où sur le terrain.
 
 Un panier avec contact vaut un point et interrompt la série. Les paniers parfaits valent de 2 à 10 points. Au troisième panier parfait consécutif, le ballon s’enflamme. Chaque panier rapporte 10 pièces, plus 5 fois le multiplicateur si le tir est parfait.
 

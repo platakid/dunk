@@ -70,7 +70,7 @@ function openPanel(which){
  else if(which==='item'||which==='place'||which==='win')s=detail(which==='place',which==='win');
  else if(which==='settings'){
   s=toggle('sound','Sound effects')+toggle('shake','Screen shake')+
-  '<div class="row">Best perfect streak <b>'+data.combo+'</b></div><h3 style="margin-top:20px">How to play</h3><p style="margin:8px 0 18px">Pull down and away from the next hoop. Line up the dots and release. A clean shot starts at ×2 and builds up to ×10. Three in a row ignite your ball.</p><label for="code">Unlock code</label><form id="cheat"><input id="code" type="text" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Enter code" maxlength="32"><button class="action" type="submit">Enter</button></form>'+(data.all?'<p style="color:var(--lime);margin-top:10px">All balls and worlds unlocked</p>':'')+(!saved?'<p>Saving is disabled in this browser.</p>':'')+
+  '<div class="row">Best perfect streak <b>'+data.combo+'</b></div><h3 style="margin-top:20px">How to play</h3><p style="margin:8px 0 18px">Drag anywhere on the court. Pull opposite your shot and release. Return to the starting point to cancel. A clean shot starts at ×2 and builds up to ×10. Three in a row ignite your ball.</p><label for="code">Unlock code</label><form id="cheat"><input id="code" type="text" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Enter code" maxlength="32"><button class="action" type="submit">Enter</button></form>'+(data.all?'<p style="color:var(--lime);margin-top:10px">All balls and worlds unlocked</p>':'')+(!saved?'<p>Saving is disabled in this browser.</p>':'')+
   ((shots||phase==='flight')?'<div class="buttons">'+btn('home','End run','secondary')+btn('close','Resume')+'</div>':'')
  }else if(which==='earn'){
   let taken=data.bonus===today();
@@ -93,7 +93,7 @@ function closePanel(){
 }
 function unlock(e){
  e.preventDefault();if($('code').value.trim()!=='2plata12'){toast('Invalid code');return}
- data.owned=balls.map((v,i)=>i);data.places=worlds.map((v,i)=>i);data.all=true;save();openPanel('settings');chime(590);toast('All 44 balls and 5 worlds unlocked!')
+ data.owned=balls.map((v,i)=>i);data.places=worlds.map((v,i)=>i);data.all=true;save();openPanel('settings');chime(590);toast('All 44 balls and 6 worlds unlocked!')
 }
 function equip(){
  let w=menu==='place',own=w?data.places:data.owned,i=selected,cost=w?worlds[i][1]:balls[i].cost;
