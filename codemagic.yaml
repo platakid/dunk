@@ -1,0 +1,31 @@
+workflows:
+  iphone-unsigned:
+    name: Skyjam - Unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+      node: "22"
+    scripts:
+      - name: Check project and gameplay
+        script: bash scripts/check.sh
+      - name: Build Skyjam for iPhone
+        script: |
+          set -euo pipefail
+          xcodebuild -project Skyjam.xcodeproj -scheme Skyjam \
+            -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath "$CM_BUILD_DIR/build/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Package unsigned IPA
+        script: |
+          set -euo pipefail
+          APP="build/DerivedData/Build/Products/Release-iphoneos/Skyjam.app"
+          test -x "$APP/Skyjam"
+          test -f "$APP/Game/index.html"
+          mkdir -p build/export/Payload
+          ditto "$APP" build/export/Payload/Skyjam.app
+          cd build/export
+          /usr/bin/zip -qry Skyjam-unsigned.ipa Payload
+          /usr/bin/unzip -tq Skyjam-unsigned.ipa
+    artifacts:
+      - build/export/Skyjam-unsigned.ipa
